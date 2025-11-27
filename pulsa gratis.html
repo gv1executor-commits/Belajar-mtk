@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulsa Gratis!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.5);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            animation: slideIn 0.5s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .emoji {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+        
+        .close-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎁 PULSA GRATIS! 🎁</h1>
+        <p>Dapatkan pulsa Rp 100.000 GRATIS sekarang juga!</p>
+        <p style="font-size: 0.9em; color: #f5576c;">⚡ Terbatas! Hanya untuk 100 orang pertama!</p>
+        <button class="btn" onclick="klikGratis()">KLIK UNTUK DAPAT SEKARANG!</button>
+    </div>
+    
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="emoji">😂</div>
+            <h2 style="color: #667eea; margin-bottom: 15px;">KENA PRANK!</h2>
+            <p style="color: #666;">Hahaha! Gak ada pulsa gratis kok 😝</p>
+            <p style="font-size: 0.9em; color: #999;">Jangan mudah percaya ya!</p>
+            <button class="close-btn" onclick="tutupModal()">Oke deh 😅</button>
+        </div>
+    </div>
+    
+    <audio id="prankAudio" loop>
+        <source src="https://files.catbox.moe/27r5rt.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Cek apakah sudah pernah di-prank
+        const sudahKenaPrank = localStorage.getItem('kenaPrank');
+        const audio = document.getElementById('prankAudio');
+        
+        // Jika sudah pernah kena prank, langsung mainkan audio
+        if (sudahKenaPrank === 'true') {
+            audio.play().catch(e => {
+                // Jika autoplay diblokir, akan diputar saat user interact
+                document.body.addEventListener('click', function playOnce() {
+                    audio.play();
+                    document.body.removeEventListener('click', playOnce);
+                }, { once: true });
+            });
+        }
+        
+        function klikGratis() {
+            // Tampilkan modal
+            document.getElementById('modal').style.display = 'flex';
+            
+            // Set flag di localStorage
+            localStorage.setItem('kenaPrank', 'true');
+            
+            // Mainkan audio dan loop terus
+            audio.play();
+        }
+        
+        function tutupModal() {
+            // Tutup modal tapi audio tetap jalan! 🗿
+            document.getElementById('modal').style.display = 'none';
+            // Audio tidak di-stop, jadi tetap bunyi terus
+        }
+    </script>
+</body>
+</html>
